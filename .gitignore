@@ -1,0 +1,8 @@
+.DS_Store
+# XcodeGen 生成物 — 由 project.yml 產生,整個 .xcodeproj 不納入版控
+*.xcodeproj/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+.build/

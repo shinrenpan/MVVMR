@@ -1,0 +1,38 @@
+name: MVVMRDemo
+options:
+  bundleIdPrefix: com.joe.mvvmr
+  deploymentTarget:
+    iOS: "17.0"
+
+targets:
+  MVVMRDemo:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        CFBundleURLTypes:
+          - CFBundleURLName: com.joe.mvvmr.demo
+            CFBundleURLSchemes:
+              - mvvmr
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.joe.mvvmr.demo
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_STRICT_CONCURRENCY: targeted
+
+  MVVMRDemoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: MVVMRDemo
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_STRICT_CONCURRENCY: targeted
+        GENERATE_INFOPLIST_FILE: YES
